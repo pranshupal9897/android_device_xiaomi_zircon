@@ -13,7 +13,7 @@ $(call inherit-product, $(firstword \
     $(wildcard vendor/lineage/config/common_full_phone.mk)))
 
 WITH_GMS ?= true
-RR_MAINTAINER := PRANSHU
+RR_MAINTAINER := @Thetradergod
 TARGET_FACE_UNLOCK_SUPPORTED ?= true
 
 PRODUCT_DEVICE := zircon

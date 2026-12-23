@@ -14,7 +14,7 @@ $(call inherit-product, $(firstword \
 
 WITH_GMS ?= true
 TARGET_USES_MINI_GAPPS ?= true
-INFINITY_MAINTAINER := PRANSHU
+INFINITY_MAINTAINER := @Thetradergod
 
 PRODUCT_DEVICE := zircon
 PRODUCT_NAME := infinity_zircon

@@ -110,8 +110,8 @@ else
     TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 endif
 
-# Kernel Modules (vendor_boot ramdisk + recovery + vendor_dlkm)
-BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
+# Kernel Modules (single vendor_boot platform/recovery ramdisk + vendor_dlkm)
+BOOT_KERNEL_MODULES := $(sort $(shell cat $(DEVICE_PATH)/modules/modules.load $(DEVICE_PATH)/modules/modules.load.recovery) mediatek-drm-gateic.ko system_heap.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load.recovery))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load.vendor_dlkm))

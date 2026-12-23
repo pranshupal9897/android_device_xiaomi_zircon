@@ -22,6 +22,9 @@ TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
 SURFACE_FLINGER_BOOST := true
 HBM_SUPPORTED ?= false
 
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=@Thetradergod
+
 PRODUCT_DEVICE := zircon
 PRODUCT_NAME := lineage_zircon
 PRODUCT_BRAND := Redmi
