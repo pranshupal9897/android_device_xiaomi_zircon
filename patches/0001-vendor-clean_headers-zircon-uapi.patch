@@ -1,0 +1,11 @@
+diff --git a/tools/clean_headers.sh b/tools/clean_headers.sh
+index 44053a3..07758ca 100755
+--- a/tools/clean_headers.sh
++++ b/tools/clean_headers.sh
+@@ -6,3 +6,6 @@ export ANDROID_BUILD_TOP="$PWD"
+ ./bionic/libc/kernel/tools/clean_header.py -u \
+     "$1/usr/include/asm/signal.h" \
+     "$1/usr/include/asm-generic/signal.h"
++
++rm -rf "$1/usr/include/asm"
++rm -f "$1/usr/include/linux/swab.h"

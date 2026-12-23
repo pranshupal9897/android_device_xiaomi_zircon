@@ -1,0 +1,14 @@
+# Display
+ro.surface_flinger.supports_background_blur=1
+
+# Miscellaneous
+persist.sys.sysrqOnAnr_D_state=true
+persist.sys.whole_machine_d_status_enable=false
+persist.wm.extensions.activity_embedding_guard_with_android_15=false
+persist.wm.extensions.enabled=true
+ro.config.isolated_compilation_enabled=false
+ro.cp_system_other_odex=0
+ro.malloc.impl=jemalloc
+ro.multiwin.fulldecor_support=true
+ro.nnapi.extensions.deny_on_product=true
+ro.support_one_handed_mode=true
