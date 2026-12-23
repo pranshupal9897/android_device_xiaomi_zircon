@@ -33,7 +33,7 @@ esac
 TARGET_MK="${PRODUCT_PREFIX}_zircon.mk"
 cp "$PROFILE" "${DT_DIR}/${TARGET_MK}"
 
-cat > "${DT_DIR}/AndroidProducts.mk" <<'EOF'
+cat > "${DT_DIR}/AndroidProducts.mk" <<'APEOF'
 #
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
@@ -46,19 +46,21 @@ COMMON_LUNCH_CHOICES := \
     __PREFIX___zircon-user \
     __PREFIX___zircon-userdebug \
     __PREFIX___zircon-eng
-EOF
+APEOF
 sed -i "s/__TARGET_MK__/${TARGET_MK}/g; s/__PREFIX__/${PRODUCT_PREFIX}/g" "${DT_DIR}/AndroidProducts.mk"
 
-# Adjust local manifest branch automatically if inside a synced ROM tree
+# Detect Android SDK / Lineage branch (Android 17+ moved SDK flag to build/release)
 SDK_VER=""
 if [ -n "${TOP_DIR}" ] && [ -f "${TOP_DIR}/build/make/core/version_defaults.mk" ]; then
     SDK_VER="$(grep -E '^PLATFORM_SDK_VERSION\s*:=' "${TOP_DIR}/build/make/core/version_defaults.mk" | awk '{print $NF}' | tr -d '[:space:]' || true)"
+elif [ -n "${TOP_DIR}" ] && [ -f "${TOP_DIR}/build/release/flag_values/cp2a/RELEASE_PLATFORM_SDK_VERSION.textproto" ]; then
+    SDK_VER="37"
 fi
 
 HW_BRANCH="lineage-23.2"
 if [ -n "$SDK_VER" ] && [ "$SDK_VER" -ge 37 ] 2>/dev/null; then
     HW_BRANCH="lineage-24.0"
-elif [ "$ROM" = "rr" ] && [ -z "$SDK_VER" ]; then
+elif { [ "$ROM" = "rr" ] || [ "$ROM" = "rising" ]; } && [ -z "$SDK_VER" ]; then
     HW_BRANCH="lineage-24.0"
 fi
 
@@ -80,5 +82,35 @@ if [ -n "${TOP_DIR}" ] && [ -d "${TOP_DIR}/frameworks/base/packages/SystemUI/res
         sed -i '/doze_proximity_sensor_supported/d' "${DT_DIR}/rro_overlays/SystemUIResZircon/res/values/dimens.xml" || true
     fi
 fi
+
+# Guard ATV-only RemoteButtons in lineage-24.0 hardware/xiaomi when device/lineage/atv is absent
+if [ -n "${TOP_DIR}" ] && [ ! -d "${TOP_DIR}/device/lineage/atv" ]; then
+    if [ -f "${TOP_DIR}/hardware/xiaomi/packages/RemoteButtons/Android.bp" ]; then
+        mv "${TOP_DIR}/hardware/xiaomi/packages/RemoteButtons/Android.bp" \
+           "${TOP_DIR}/hardware/xiaomi/packages/RemoteButtons/Android.bp.disabled"
+        echo "[switch_rom] Disabled ATV-only hardware/xiaomi/packages/RemoteButtons/Android.bp (no device/lineage/atv)"
+    fi
+fi
+
+# On lineage-24.0+ (Android 17), hardware/mediatek builds MediaTek HIDL/AIDL libs from source (avoid prebuilt partition conflicts)
+MTK_SRC_HAL_LIBS=(
+    "vendor/lib/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so"
+    "vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so"
+    "vendor/lib/vendor.mediatek.hardware.bluetooth.audio@2.1.so"
+    "vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so"
+    "vendor/lib/vendor.mediatek.hardware.bluetooth.audio@2.2.so"
+    "vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so"
+    "vendor/lib64/vendor.mediatek.hardware.lbs@1.0.so"
+    "vendor/lib/vendor.mediatek.hardware.netdagent@1.0.so"
+    "vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so"
+)
+for _lib in "${MTK_SRC_HAL_LIBS[@]}"; do
+    _esc="${_lib//./\.}"
+    if [ "${HW_BRANCH}" = "lineage-24.0" ]; then
+        sed -i "s|^${_esc}$|# ${_lib}|" "${DT_DIR}/proprietary-files.txt"
+    else
+        sed -i "s|^# *${_esc}$|${_lib}|" "${DT_DIR}/proprietary-files.txt"
+    fi
+done
 
 echo "[switch_rom] Active target set to ${PRODUCT_PREFIX}_zircon (profile=${ROM}, branch=${HW_BRANCH})"

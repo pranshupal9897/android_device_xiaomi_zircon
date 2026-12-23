@@ -13,7 +13,6 @@ $(call inherit-product, $(firstword \
     $(wildcard vendor/aosp/config/common_full_phone.mk)))
 
 WITH_GMS ?= true
-TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_ENABLE_BLUR := true
 TARGET_LOW_END_BLUR := false
 TARGET_OPTIMIZED_DEXOPT := true
