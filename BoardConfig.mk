@@ -66,7 +66,7 @@ BOARD_DTB_OFFSET := 0x07c88000
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-TARGET_PREBUILT_DTBO := $(DEVICE_PATH)/prebuilt/dtbo.img
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 
 # Kernel (source-first with safe prebuilt fallback)
 BOARD_KERNEL_CMDLINE += bootopt=64S3,32N2,64N2
