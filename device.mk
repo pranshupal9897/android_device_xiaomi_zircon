@@ -9,10 +9,6 @@ LOCAL_PATH := device/xiaomi/zircon
 $(call inherit-product-if-exists, vendor/xiaomi/zircon/zircon-vendor.mk)
 $(call inherit-product-if-exists, $(LOCAL_PATH)/../zircon-miuicamera/miuicamera.mk)
 
-# Adaptive MediaTek frameworks / MSSI overlays (23.2 / 24.0)
-$(call inherit-product-if-exists, hardware/mediatek/frameworks/mediatek-frameworks.mk)
-$(call inherit-product-if-exists, hardware/mediatek/overlay/mssi.mk)
-
 # A/B & Dynamic Partitions
 $(call inherit-product, $(firstword \
     $(wildcard $(SRC_TARGET_DIR)/product/virtual_ab_ota/v3.mk) \
@@ -28,7 +24,12 @@ $(call inherit-product, $(firstword \
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+BOARD_SHIPPING_API_LEVEL := 33
 PRODUCT_SHIPPING_API_LEVEL := 33
+
+# Adaptive MediaTek frameworks / MSSI overlays (23.2 / 24.0)
+$(call inherit-product-if-exists, hardware/mediatek/frameworks/mediatek-frameworks.mk)
+$(call inherit-product-if-exists, hardware/mediatek/overlay/mssi.mk)
 
 # Project ID Quota & Updatable Apex
 $(call inherit-product-if-exists, $(firstword \
