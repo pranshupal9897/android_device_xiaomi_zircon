@@ -113,4 +113,11 @@ for _lib in "${MTK_SRC_HAL_LIBS[@]}"; do
     fi
 done
 
+# On lineage-24.0+ (Android 17), AOSP dropped android.frameworks.displayservice@1.0; use vendor prebuilt blob
+if [ "${HW_BRANCH}" = "lineage-24.0" ]; then
+    sed -i "s|^# Built from AOSP HIDL: vendor/lib64/android\.frameworks\.displayservice@1\.0\.so$|vendor/lib64/android.frameworks.displayservice@1.0.so|" "${DT_DIR}/proprietary-files.txt"
+else
+    sed -i "s|^vendor/lib64/android\.frameworks\.displayservice@1\.0\.so$|# Built from AOSP HIDL: vendor/lib64/android.frameworks.displayservice@1.0.so|" "${DT_DIR}/proprietary-files.txt"
+fi
+
 echo "[switch_rom] Active target set to ${PRODUCT_PREFIX}_zircon (profile=${ROM}, branch=${HW_BRANCH})"
