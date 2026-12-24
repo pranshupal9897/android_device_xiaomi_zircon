@@ -14,11 +14,13 @@ $(call inherit-product, $(firstword \
 
 WITH_GMS := true
 TARGET_FACE_UNLOCK_SUPPORTED := true
+AXION_CAMERA_REAR_INFO := 200,8,2
+AXION_CAMERA_FRONT_INFO := 16
+TARGET_SHIPS_AXION_KERNEL_MODULES := false
+TARGET_DISABLES_LIBPERF := false
 
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.axion_maintainer=@Thetradergod \
-    persist.sys.device_camera_info_rear=200,8,2 \
-    persist.sys.device_camera_info_front=16 \
     persist.sys.axion_processor_info=MediaTek_Dimensity_7200-Ultra
 
 PRODUCT_DEVICE := zircon
