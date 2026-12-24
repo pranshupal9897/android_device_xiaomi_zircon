@@ -16,7 +16,7 @@ TARGET_FACE_UNLOCK_SUPPORTED ?= true
 TARGET_DISABLE_EPPE ?= true
 
 PRODUCT_DEVICE := zircon
-PRODUCT_NAME := crdroid_zircon
+PRODUCT_NAME := lineage_zircon
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := Redmi Note 13 Pro+ 5G
 PRODUCT_MANUFACTURER := Xiaomi

@@ -58,6 +58,7 @@ BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 67108864
 
 BOARD_KERNEL_BASE := 0x3fff8000
 BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_KERNEL_PAGESIZE := 4096
 BOARD_PAGE_SIZE := 4096
 BOARD_TAGS_OFFSET := 0x07c88000
 BOARD_RAMDISK_OFFSET := 0x26f08000
@@ -65,7 +66,16 @@ BOARD_DTB_OFFSET := 0x07c88000
 
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
+BOARD_MKBOOTIMG_ARGS += \
+    --header_version $(BOARD_BOOT_HEADER_VERSION) \
+    --pagesize $(BOARD_KERNEL_PAGESIZE) \
+    --base $(BOARD_KERNEL_BASE) \
+    --kernel_offset $(BOARD_KERNEL_OFFSET) \
+    --ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
+    --tags_offset $(BOARD_TAGS_OFFSET) \
+    --dtb_offset $(BOARD_DTB_OFFSET)
+BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 
 # Kernel (source-first with safe prebuilt fallback)
@@ -73,6 +83,9 @@ BOARD_KERNEL_CMDLINE += bootopt=64S3,32N2,64N2
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_CLANG_COMPILE := true
+ifneq ($(wildcard prebuilts/clang/host/linux-x86/clang-r563880c/bin/clang),)
+    TARGET_KERNEL_CLANG_VERSION := r563880c
+endif
 
 ifeq ($(TARGET_FORCE_PREBUILT_KERNEL),true)
     TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
@@ -238,7 +251,12 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(wildcard hardware/mediatek/vintf/mediatek_framework_compatibility_matrix_aidl.xml) \
     $(wildcard hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml)
 
-# Wi-Fi
+# Wi-Fi (Dual-API: lineage-24.0 uses MediaTek wlan HAL; lineage-23.2 uses wrapper multi-HAL)
+ifneq ($(wildcard hardware/mediatek/wlan/wifi_hal/Android.bp),)
+    BOARD_WLAN_DEVICE := MediaTek
+else
+    WIFI_MULTIPLE_VENDOR_HALS := true
+endif
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
 BOARD_HOSTAPD_DRIVER := NL80211

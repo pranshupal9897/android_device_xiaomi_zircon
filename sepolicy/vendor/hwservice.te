@@ -1,7 +1,6 @@
 type vendor_hal_fingerprint_hwservice, hwservice_manager_type;
 
 type hal_mtdservice_hwservice, hwservice_manager_type;
-type hal_mlipay_hwservice, hwservice_manager_type;
 type hal_tidaservice_hwservice, hwservice_manager_type;
 type hal_otrpagent_hwservice, hwservice_manager_type;
 type hal_videoservice_hwservice, hwservice_manager_type;
@@ -15,7 +14,6 @@ type hal_mikeybag_service, service_manager_type;
 
 attribute xiaomi_hwservice;
 typeattribute hal_mtdservice_hwservice xiaomi_hwservice;
-typeattribute hal_mlipay_hwservice xiaomi_hwservice;
 typeattribute hal_tidaservice_hwservice xiaomi_hwservice;
 typeattribute hal_otrpagent_hwservice xiaomi_hwservice;
 typeattribute hal_videoservice_hwservice xiaomi_hwservice;

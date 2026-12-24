@@ -12,8 +12,9 @@ $(call inherit-product, $(firstword \
     $(wildcard vendor/infinity/config/common_full_phone.mk) \
     $(wildcard vendor/lineage/config/common_full_phone.mk)))
 
-WITH_GMS ?= true
-TARGET_USES_MINI_GAPPS ?= true
+WITH_GAPPS := true
+TARGET_HAS_UDFPS := true
+TARGET_FACE_UNLOCK_SUPPORTED ?= true
 INFINITY_MAINTAINER := @Thetradergod
 
 PRODUCT_DEVICE := zircon

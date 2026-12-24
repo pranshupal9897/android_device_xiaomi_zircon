@@ -212,6 +212,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
+# First-stage ramdisk fstab inside vendor_boot (required for normal AOSP boot)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6886:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6886
+
 # Rootdir & Prebuilt Modules Script
 PRODUCT_PACKAGES += \
     create_pl_dev \
@@ -282,6 +286,10 @@ PRODUCT_PACKAGES += \
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
+    android.hardware.wifi-service \
     hostapd \
-    wpa_supplicant \
+    wpa_supplicant
+ifeq ($(wildcard hardware/mediatek/wlan/wifi_hal/Android.bp),)
+PRODUCT_PACKAGES += \
     libwifi-hal-wrapper
+endif

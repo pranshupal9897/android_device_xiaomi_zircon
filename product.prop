@@ -124,5 +124,6 @@ ro.vendor.radio.features_common=2
 ro.vendor.vodata_support=1
 screen.time.manage.multi.app=true
 setupwizard.feature.baseline_setupwizard_enabled=true
+ro.product.marketname=Redmi Note 13 Pro+ 5G
 vendor.boostfwk.frameprefetcher=0
 vendor.debug.sf.cpupolicy=0
